@@ -215,6 +215,7 @@ export type AppViewState = {
   logsFilterText: string;
   logsLevelFilters: Record<LogLevel, boolean>;
   logsAutoFollow: boolean;
+  logsSortNewestFirst: boolean;
   logsTruncated: boolean;
   logsCursor: number | null;
   logsLastFetchAt: number | null;

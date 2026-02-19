@@ -12,9 +12,11 @@ export type LogsProps = {
   levelFilters: Record<LogLevel, boolean>;
   autoFollow: boolean;
   truncated: boolean;
+  sortNewestFirst: boolean;
   onFilterTextChange: (next: string) => void;
   onLevelToggle: (level: LogLevel, enabled: boolean) => void;
   onToggleAutoFollow: (next: boolean) => void;
+  onToggleSortOrder: (newestFirst: boolean) => void;
   onRefresh: () => void;
   onExport: (lines: string[], label: string) => void;
   onScroll: (event: Event) => void;
@@ -51,6 +53,7 @@ export function renderLogs(props: LogsProps) {
     }
     return matchesFilter(entry, needle);
   });
+  const sorted = props.sortNewestFirst ? [...filtered].toReversed() : filtered;
   const exportLabel = needle || levelFiltered ? "filtered" : "visible";
 
   return html`
@@ -66,10 +69,10 @@ export function renderLogs(props: LogsProps) {
           </button>
           <button
             class="btn"
-            ?disabled=${filtered.length === 0}
+            ?disabled=${sorted.length === 0}
             @click=${() =>
               props.onExport(
-                filtered.map((entry) => entry.raw),
+                sorted.map((entry) => entry.raw),
                 exportLabel,
               )}
           >
@@ -85,6 +88,14 @@ export function renderLogs(props: LogsProps) {
             .value=${props.filterText}
             @input=${(e: Event) => props.onFilterTextChange((e.target as HTMLInputElement).value)}
             placeholder="Search logs"
+          />
+        </label>
+        <label class="field checkbox">
+          <span>Newest first</span>
+          <input
+            type="checkbox"
+            .checked=${props.sortNewestFirst}
+            @change=${(e: Event) => props.onToggleSortOrder((e.target as HTMLInputElement).checked)}
           />
         </label>
         <label class="field checkbox">
@@ -134,11 +145,11 @@ export function renderLogs(props: LogsProps) {
 
       <div class="log-stream" style="margin-top: 12px;" @scroll=${props.onScroll}>
         ${
-          filtered.length === 0
+          sorted.length === 0
             ? html`
                 <div class="muted" style="padding: 12px">No log entries.</div>
               `
-            : filtered.map(
+            : sorted.map(
                 (entry) => html`
                 <div class="log-row">
                   <div class="log-time mono">${formatTime(entry.time)}</div>

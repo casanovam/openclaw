@@ -329,6 +329,7 @@ export class OpenClawApp extends LitElement {
     ...DEFAULT_LOG_LEVEL_FILTERS,
   };
   @state() logsAutoFollow = true;
+  @state() logsSortNewestFirst = false;
   @state() logsTruncated = false;
   @state() logsCursor: number | null = null;
   @state() logsLastFetchAt: number | null = null;

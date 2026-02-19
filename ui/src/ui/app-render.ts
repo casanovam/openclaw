@@ -947,11 +947,13 @@ export function renderApp(state: AppViewState) {
                 levelFilters: state.logsLevelFilters,
                 autoFollow: state.logsAutoFollow,
                 truncated: state.logsTruncated,
+                sortNewestFirst: state.logsSortNewestFirst,
                 onFilterTextChange: (next) => (state.logsFilterText = next),
                 onLevelToggle: (level, enabled) => {
                   state.logsLevelFilters = { ...state.logsLevelFilters, [level]: enabled };
                 },
                 onToggleAutoFollow: (next) => (state.logsAutoFollow = next),
+                onToggleSortOrder: (newestFirst) => (state.logsSortNewestFirst = newestFirst),
                 onRefresh: () => loadLogs(state, { reset: true }),
                 onExport: (lines, label) => state.exportLogs(lines, label),
                 onScroll: (event) => state.handleLogsScroll(event),
